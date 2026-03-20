@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               x:Class="GroupHub.Popups.Report"
+               Color="Transparent">
+    <Border Padding="10"
+            Background="White"
+            Stroke="Black"
+            StrokeShape="RoundRectangle 5">
+        <Grid>
+            <VerticalStackLayout>
+                <Grid ColumnDefinitions="Auto,Auto"
+                      BackgroundColor="LightGray"
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                    <Border Grid.Column="0"
+                            Grid.Row="0"
+                            Stroke="Gray"
+                            Padding="3">
+                        <Label Text="Metric"
+                               FontAttributes="Bold"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Border Grid.Column="1"
+                            Grid.Row="0"
+                            Stroke="Gray"
+                            Padding="3">
+                        <Label Text="Value"
+                               FontAttributes="Bold"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Border Grid.Column="0"
+                            Grid.Row="1"
+                            Stroke="Gray"
+                            Padding="3">
+                        <Label Text="Total Groups"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Border Grid.Column="0"
+                            Grid.Row="2"
+                            Stroke="Gray"
+                            Padding="3">
+                        <Label Text="PC Groups"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Border Grid.Column="0"
+                            Grid.Row="3"
+                            Stroke="Gray"
+                            Padding="3">
+                        <Label Text="XBox Groups"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Border Grid.Column="0"
+                            Grid.Row="4"
+                            Stroke="Gray"
+                            Padding="3">
+                        <Label Text="PlayStation Groups"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Border Grid.Column="1"
+                            Grid.Row="1"
+                            Stroke="Gray"
+                            Padding="3">
+                        <Label x:Name="TotalGroups"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Border Grid.Column="1"
+                            Grid.Row="2"
+                            Stroke="Gray"
+                            Padding="3">
+                        <Label x:Name="PCGroups"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Border Grid.Column="1"
+                            Grid.Row="3"
+                            Stroke="Gray"
+                            Padding="3">
+                        <Label x:Name="XBoxGroups"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Border Grid.Column="1"
+                            Grid.Row="4"
+                            Stroke="Gray"
+                            Padding="3">
+                        <Label x:Name="PlayStationGroups"
+                               VerticalOptions="Center"/>
+                    </Border>
+                </Grid>
+                <Button Text="Close"
+                        Margin="10,10,10,0"
+                        Clicked="OnCloseBtnClicked"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Border>
+</toolkit:Popup>

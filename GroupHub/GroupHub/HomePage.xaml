@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GroupHub.HomePage"
+             Title="HomePage">
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="Auto,*,Auto">
+            <Label Text="Group Hub"
+                   Grid.Column="1"
+                   VerticalOptions="Center"
+                   FontSize="25"
+                   TextColor="White"/>
+        </Grid>
+    </Shell.TitleView>
+    <Grid RowDefinitions="Auto,Auto">
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#0B1020" Offset="0.0" />
+                <GradientStop Color="#1B1F4A" Offset="0.55" />
+                <GradientStop Color="#2B136B" Offset="1.0" />
+            </LinearGradientBrush>
+        </Grid.Background>
+        <VerticalStackLayout Spacing="5">
+            <Picker x:Name="SearchModePicker"
+                    Title="Search Mode"
+                    TextColor="White"
+                    SelectedIndex="0"
+                    WidthRequest="180">
+                <Picker.Items>
+                    <x:String>Title Search</x:String>
+                    <x:String>Contains Search</x:String>
+                </Picker.Items>
+            </Picker>
+            <Grid ColumnDefinitions="*,Auto"
+                  Margin="0,10,0,0"
+                  Padding="25,0,25,0">
+                <Border Grid.Column="0"
+                        StrokeShape="RoundRectangle 25"
+                        Padding="10,0,10,0">
+                    <Entry x:Name="GroupSearchEntry"
+                           TextColor="White"
+                           FontSize="17"/>
+                </Border>
+                <Button Grid.Column="1"
+                        Text="Search"
+                        x:Name="SearchBtn"
+                        Clicked="OnSearchBtnClicked"/>
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*"
+                  Padding="25,0,25,0">
+                <Label Text="Latest Groups"
+                       Grid.Column="0"
+                       FontSize="17"
+                       FontAttributes="Bold"
+                       TextColor="White"/>
+                <HorizontalStackLayout Grid.Column="1"
+                                       HorizontalOptions="End">
+                    <Border Padding="5,2,5,2"
+                            StrokeShape="RoundRectangle 10"
+                            HorizontalOptions="End"
+                            Margin="0,0,5,0">
+                        <Label Text="Post"
+                               FontSize="15"
+                               TextColor="White">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnGroupPostTapped"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Border>
+                    <Border Padding="5,2,5,2"
+                            StrokeShape="RoundRectangle 10">
+                        <Label Text="Refresh"
+                               FontSize="15"
+                               TextColor="White">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnGroupRefreshTapped"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Border>
+                </HorizontalStackLayout>
+            </Grid>
+            <Grid Padding="25,0,25,0">
+                <CollectionView x:Name="GroupsView">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical"
+                                         HorizontalItemSpacing="5"
+                                         VerticalItemSpacing="1"/>
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border StrokeShape="RoundRectangle 5"
+                                    Stroke="#4588ff"
+                                    BackgroundColor="#1a1a1a">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnGroupTapped"
+                                                          CommandParameter="{Binding .}"/>
+                                </Border.GestureRecognizers>
+                                <Grid>
+                                    <Grid RowDefinitions="Auto,Auto,Auto"
+                                          ColumnDefinitions="Auto,*">
+                                        <Label Text="{Binding title}"
+                                               TextColor="White"
+                                               Grid.Row="0"
+                                               Grid.Column="0"/>
+                                        <Label Text="{Binding description}"
+                                               TextColor="White"
+                                               Grid.Column="0"
+                                               Grid.Row="1"/>
+                                        <HorizontalStackLayout Grid.Column="1"
+                                                               Grid.Row="0"
+                                                               HorizontalOptions="End">
+                                            <Border StrokeShape="RoundRectangle 10"
+                                                    Stroke="Transparent"
+                                                    BackgroundColor="#22FFFFFF"
+                                                    Padding="7,3,7,3">
+                                                <Label TextColor="White">
+                                                    <Label.FormattedText>
+                                                        <FormattedString>
+                                                            <Span Text="{Binding region}"/>
+                                                            <Span Text=" • "/>
+                                                            <Span Text="{Binding platform}"/>
+                                                        </FormattedString>
+                                                    </Label.FormattedText>
+                                                </Label>
+                                            </Border>
+                                            <Border StrokeShape="RoundRectangle 10"
+                                                    Stroke="Transparent"
+                                                    BackgroundColor="#22FFFFFF"
+                                                    Padding="7,3,7,3">
+                                                <Label TextColor="White"
+                                                       Text="{Binding game}"/>
+                                            </Border>
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout Grid.Column="1"
+                                                               Grid.Row="1"
+                                                               HorizontalOptions="End">
+                                            <Border StrokeShape="RoundRectangle 10"
+                                                    Stroke="Transparent"
+                                                    BackgroundColor="#22FFFFFF"
+                                                    Padding="7,3,7,3">
+                                                <Label TextColor="White">
+                                                    <Label.FormattedText>
+                                                        <FormattedString>
+                                                            <Span Text="{Binding currentMembers}"/>
+                                                            <Span Text="/"/>
+                                                            <Span Text="{Binding maxMembers}"/>
+                                                        </FormattedString>
+                                                    </Label.FormattedText>
+                                                </Label>
+                                            </Border>
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+            <HorizontalStackLayout HorizontalOptions="End"
+                                   Padding="0,0,25,0">
+                <Button x:Name="PrevBtn"
+                        Text="Prev"
+                        Clicked="OnPrevBtnClicked"/>
+                <Button x:Name="NextBtn"
+                        Text="Next"
+                        Clicked="OnNextBtnClicked"/>
+            </HorizontalStackLayout>
+            <Button Text="Generate Groups Report"
+                    x:Name="ReportBtn"
+                    Clicked="OnReportBtnClicked"
+                    Margin="25,5,25,0"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

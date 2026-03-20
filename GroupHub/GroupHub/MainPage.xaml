@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GroupHub.MainPage">
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#0B1020" Offset="0.0" />
+                <GradientStop Color="#1B1F4A" Offset="0.55" />
+                <GradientStop Color="#2B136B" Offset="1.0" />
+            </LinearGradientBrush>
+        </Grid.Background>
+        <ScrollView>
+            <Grid RowDefinitions="Auto,Auto">
+                <VerticalStackLayout Grid.Row="1">
+                    <Image Source="logobanner.png"
+                           Margin="20,20,20,0"/>
+                    <Label Text="Sign up to"
+                           TextColor="White"
+                           FontSize="32"
+                           FontAttributes="Bold"
+                           Margin="30,10,30,0"/>
+                    <Label Text="find gaming buddies!"
+                           TextColor="White"
+                           FontSize="32"
+                           FontAttributes="Bold"
+                           Margin="30,0,30,20"/>
+                    <Border BackgroundColor="#1E1245"
+                            Margin="30,5,30,10"
+                            Padding="10,5,10,5"
+                            Stroke="#36358E"
+                            StrokeShape="RoundRectangle 10">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Image Source="usericon.png"
+                                   WidthRequest="25"
+                                   HeightRequest="25"
+                                   Margin="0,0,5,0"
+                                   Grid.Column="0"/>
+                            <Entry x:Name="UsernameEntry"
+                                   Placeholder="Username"
+                                   FontSize="20"
+                                   Grid.Column="1"/>
+                        </Grid>
+                    </Border>
+                    <Border BackgroundColor="#1E1245"
+                            Margin="30,0,30,10"
+                            Padding="10,5,10,5"
+                            Stroke="#36358E"
+                            StrokeShape="RoundRectangle 10">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Image Source="emailicon.png"
+                                   WidthRequest="25"
+                                   HeightRequest="25"
+                                   Margin="0,0,5,0"
+                                   Grid.Column="0"/>
+                            <Entry x:Name="EmailEntry"
+                                   Placeholder="Email"
+                                   FontSize="20"
+                                   Grid.Column="1"/>
+                        </Grid>
+                    </Border>
+                    <Border BackgroundColor="#1E1245"
+                            Margin="30,0,30,10"
+                            Padding="10,5,10,5"
+                            Stroke="#36358E"
+                            StrokeShape="RoundRectangle 10">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Image Source="passwordicon.png"
+                                   WidthRequest="25"
+                                   HeightRequest="25"
+                                   Margin="0,0,5,0"
+                                   Grid.Column="0"/>
+                            <Entry x:Name="PasswordEntry"
+                                   Placeholder="Password"
+                                   IsPassword="True"
+                                   FontSize="20"
+                                   Grid.Column="1"/>
+                        </Grid>
+                    </Border>
+                    <Border BackgroundColor="#1E1245"
+                            Margin="30,0,30,10"
+                            Padding="10,5,10,5"
+                            Stroke="#36358E"
+                            StrokeShape="RoundRectangle 10">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Image Source="passwordicon.png"
+                                   WidthRequest="25"
+                                   HeightRequest="25"
+                                   Margin="0,0,5,0"
+                                   Grid.Column="0"/>
+                            <Entry x:Name="VerifyPasswordEntry"
+                                   Placeholder="Confirm Password"
+                                   IsPassword="True"
+                                   FontSize="20"
+                                   Grid.Column="1"/>
+                        </Grid>
+                    </Border>
+                    <Button Text="Register"
+                            x:Name="RegisterButton"
+                            TextColor="Black"
+                            FontSize="20"
+                            BackgroundColor="White"
+                            CornerRadius="20"
+                            Margin="30,0,30,0"
+                            Clicked="OnRegisterClicked"/>
+                    <Grid ColumnDefinitions="Auto,*"
+                          Margin="30,10,30,10"
+                          HorizontalOptions="Center">
+                        <Label Text="Already have an account?"
+                               TextColor="White"
+                               Grid.Column="0"/>
+                        <Label Text="Login"
+                               Margin="5,0,0,0"
+                               TextColor="Magenta"
+                               TextDecorations="Underline"
+                               Grid.Column="1">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnLoginTapped"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+                </VerticalStackLayout>
+            </Grid>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Class="GroupHub.Popups.GroupCreate"
+    Color="Transparent">
+    <Border
+        StrokeShape="RoundRectangle 10"
+        Stroke="Black"
+        Padding="25"
+        Background="LightGray">
+        <Grid WidthRequest="300">
+            <VerticalStackLayout>
+                <Label Text="Create Group Posting"
+                       FontSize="20"
+                       FontAttributes="Bold"/>
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Text="Title: "
+                           FontSize="20"
+                           VerticalOptions="Center"
+                           Grid.Column="0"/>
+                    <Entry x:Name="TitleEntry"
+                           FontSize="20"
+                           VerticalOptions="Center"
+                           Grid.Column="1"/>
+                </Grid>
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Text="Game: "
+                           FontSize="20"
+                           Grid.Column="0"
+                           VerticalOptions="Center"/>
+                    <Picker x:Name="GamePicker"
+                            FontSize="20"
+                            VerticalOptions="Center"
+                            Grid.Column="1">
+                        <Picker.Items>
+                            <x:String>Arc Raiders</x:String>
+                            <x:String>Counter Strike</x:String>
+                            <x:String>Valorant</x:String>
+                            <x:String>Rust</x:String>
+                            <x:String>Minecraft</x:String>
+                            <x:String>Tarkov</x:String>
+                            <x:String>ARK: Survival Evolved</x:String>
+                            <x:String>Other</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </Grid>
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Text="Description: "
+                           FontSize="20"
+                           VerticalOptions="Center"
+                           Grid.Column="0"/>
+                    <Entry x:Name="DescriptionEntry"
+                           FontSize="20"
+                           VerticalOptions="Center"
+                           Grid.Column="1"/>
+                </Grid>
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Text="Max Members: "
+                           FontSize="20"
+                           VerticalOptions="Center"
+                           Grid.Column="0"/>
+                    <Entry x:Name="MaxMembersEntry"
+                           FontSize="20"
+                           VerticalOptions="Center"
+                           Grid.Column="1"/>
+                </Grid>
+                <Label Text="Please enter a number!"
+                       TextColor="Red"
+                       x:Name="NumberErrorLabel"
+                       IsVisible="False"/>
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Text="Region: "
+                           FontSize="20"
+                           VerticalOptions="Center"
+                           Grid.Column="0"/>
+                    <Picker x:Name="RegionPicker"
+                            FontSize="20"
+                            VerticalOptions="Center"
+                            Grid.Column="1">
+                        <Picker.Items>
+                            <x:String>US</x:String>
+                            <x:String>EU</x:String>
+                            <x:String>AS</x:String>
+                            <x:String>AF</x:String>
+                            <x:String>AU</x:String>
+                            <x:String>OC</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </Grid>
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Text="Platform: "
+                           FontSize="20"
+                           VerticalOptions="Center"
+                           Grid.Column="0"/>
+                    <Picker x:Name="PlatformPicker"
+                            FontSize="20"
+                            VerticalOptions="Center"
+                            Grid.Column="1">
+                        <Picker.Items>
+                            <x:String>Xbox</x:String>
+                            <x:String>Playstation</x:String>
+                            <x:String>PC</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </Grid>
+                <Label Text="Please fill out all required fields!"
+                       TextColor="Red"
+                       x:Name="FieldsErrorLabel"
+                       IsVisible="False"/>
+                <Grid ColumnDefinitions="Auto,*"
+                      Margin="0,10,0,0">
+                    <Button Text="Cancel"
+                            Grid.Column="0"
+                            Clicked="OnCancelBtnClicked"/>
+                    <Button Text="Create"
+                            HorizontalOptions="End"
+                            Grid.Column="1"
+                            Clicked="OnCreateBtnClicked"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Grid>
+    </Border>
+</toolkit:Popup>

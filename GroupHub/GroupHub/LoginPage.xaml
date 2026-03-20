@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GroupHub.LoginPage"
+             Title="LoginPage">
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#0B1020" Offset="0.0" />
+                <GradientStop Color="#1B1F4A" Offset="0.55" />
+                <GradientStop Color="#2B136B" Offset="1.0" />
+            </LinearGradientBrush>
+        </Grid.Background>
+        <ScrollView>
+            <VerticalStackLayout>
+                <Image Source="logobanner.png"
+                       Margin="20,20,20,0"/>
+                <Label Text="Welcome back!"
+                       FontSize="32"
+                       HorizontalOptions="Center"
+                       TextColor="White"
+                       FontAttributes="Bold"
+                       Margin="30,10,30,0"/>
+                <Border BackgroundColor="#1E1245"
+                        Margin="30,20,30,10"
+                        Padding="10,5,10,5"
+                        Stroke="#36358E"
+                        StrokeShape="RoundRectangle 10">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Image Source="usericon.png"
+                               WidthRequest="25"
+                               HeightRequest="25"
+                               Margin="0,0,5,0"
+                               Grid.Column="0"/>
+                        <Entry x:Name="UsernameEmailEntry"
+                               Placeholder="Username or email"
+                               FontSize="20"
+                               Grid.Column="1"/>
+                    </Grid>
+                </Border>
+                <Border BackgroundColor="#1E1245"
+                        Margin="30,5,30,10"
+                        Padding="10,5,10,5"
+                        Stroke="#36358E"
+                        StrokeShape="RoundRectangle 10">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Image Source="passwordicon.png"
+                               WidthRequest="25"
+                               HeightRequest="25"
+                               Margin="0,0,5,0"
+                               Grid.Column="0"/>
+                        <Entry x:Name="PasswordEntry"
+                               Placeholder="Password"
+                               IsPassword="True"
+                               FontSize="20"
+                               Grid.Column="1"/>
+                    </Grid>
+                </Border>
+                <Button Text="Login"
+                        x:Name="LoginButton"
+                        FontSize="20"
+                        BackgroundColor="#36358E"
+                        TextColor="White"
+                        Margin="30,10,30,0"
+                        Padding="10"
+                        Clicked="OnLoginButtonClicked"/>
+                <Grid ColumnDefinitions="Auto,Auto"
+                      HorizontalOptions="Center">
+                    <Label Text="Don't have an account?"
+                           TextColor="White"
+                           Grid.Column="0"/>
+                    <Label Text="Register"
+                           TextColor="Magenta"
+                           Margin="5,0,0,0"
+                           Grid.Column="1">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnRegisterTapped"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
